@@ -1,0 +1,39 @@
+{
+  "name": "neon-netrunner-suite",
+  "private": true,
+  "version": "0.2.0",
+  "description": "One palette -> Neon Netrunner themes for VS Code, Claude Code, WezTerm and iTerm2.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Talionius/neon-netrunner-theme.git"
+  },
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "build": "tsx src/build.ts",
+    "test": "vitest run",
+    "preview": "tsx src/preview.ts",
+    "screenshots": "tsx scripts/screenshots.ts",
+    "package:vscode": "tsx scripts/package-vscode.ts",
+    "install:claude": "tsx scripts/install-claude.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.10",
+    "@types/plist": "^3.0.5",
+    "@vscode/vsce": "^4.1.1",
+    "plist": "^5.1.2",
+    "smol-toml": "^1.9.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.1"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "^11.0.1"
+    }
+  }
+}

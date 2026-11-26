@@ -1,0 +1,42 @@
+# Neon Netrunner: Yellow. Generated from palette/netrunner.json; do not edit.
+[metadata]
+name = "Neon Netrunner: Yellow"
+author = "Neon Netrunner"
+
+[colors]
+foreground = "#00f0ff"
+background = "#050503"
+cursor_bg = "#fcee0a"
+cursor_fg = "#050503"
+cursor_border = "#fcee0a"
+selection_fg = "#ffffff"
+selection_bg = "#3d3a0a"
+compose_cursor = "#ff9f1c"
+scrollbar_thumb = "#1a1a0c"
+split = "#3d3a0a"
+ansi = ["#1a1a0c", "#ff003c", "#5ef2c8", "#fcee0a", "#3fa9ff", "#ff4fd8", "#00f0ff", "#f6f0c2"]
+brights = ["#6b6630", "#ff003c", "#5ef2c8", "#fcee0a", "#3fa9ff", "#ff4fd8", "#00f0ff", "#ffffff"]
+
+[colors.tab_bar]
+background = "#050503"
+
+[colors.tab_bar.active_tab]
+bg_color = "#fcee0a"
+fg_color = "#0a0a06"
+intensity = "Bold"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#0f0f08"
+fg_color = "#6b6630"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "#1a1a0c"
+fg_color = "#fcee0a"
+
+[colors.tab_bar.new_tab]
+bg_color = "#0f0f08"
+fg_color = "#fcee0a"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "#1a1a0c"
+fg_color = "#ffffff"

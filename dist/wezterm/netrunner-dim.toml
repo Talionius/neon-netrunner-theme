@@ -1,0 +1,42 @@
+# Neon Netrunner: Dim. Generated from palette/netrunner.json; do not edit.
+[metadata]
+name = "Neon Netrunner: Dim"
+author = "Neon Netrunner"
+
+[colors]
+foreground = "#5bc4c9"
+background = "#060203"
+cursor_bg = "#dc4d66"
+cursor_fg = "#060203"
+cursor_border = "#dc4d66"
+selection_fg = "#ffffff"
+selection_bg = "#391620"
+compose_cursor = "#d5a157"
+scrollbar_thumb = "#1a0910"
+split = "#391620"
+ansi = ["#1a0910", "#dc4d66", "#67ceb1", "#c6c53e", "#5199d4", "#d65dbc", "#5bc4c9", "#e9a5b4"]
+brights = ["#8f4f5c", "#dc4d66", "#67ceb1", "#c6c53e", "#5199d4", "#d65dbc", "#5bc4c9", "#ffffff"]
+
+[colors.tab_bar]
+background = "#060203"
+
+[colors.tab_bar.active_tab]
+bg_color = "#781e36"
+fg_color = "#e9a5b4"
+intensity = "Bold"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#10060a"
+fg_color = "#8f4f5c"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "#1a0910"
+fg_color = "#dc4d66"
+
+[colors.tab_bar.new_tab]
+bg_color = "#10060a"
+fg_color = "#dc4d66"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "#1a0910"
+fg_color = "#ffffff"

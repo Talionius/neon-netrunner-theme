@@ -1,0 +1,190 @@
+[
+  {
+    "id": "palette-single-source",
+    "milestone": "M0 migration",
+    "description": "Move the three hand-tuned palettes from legacy build.js into palette/netrunner.json (shared + variants with ui/syntax/ansi.normal/ansi.bright, `extends` support), with the approved contrast lifts.",
+    "acceptance": ["palette/netrunner.json resolves and validates", "only the 4 approved contrast lifts differ from legacy", "`extends` inheritance tested"],
+    "status": "done"
+  },
+  {
+    "id": "gen-vscode",
+    "milestone": "M0 migration",
+    "description": "Pure VS Code generator: dist/vscode is a full extension (package.json, themes/*.json with colors/tokenColors/semanticTokenColors, README, LICENSE, .vscodeignore).",
+    "acceptance": ["themes reproduce legacy byte-for-byte apart from the lifts", "extension id local.neon-netrunner-theme kept"],
+    "status": "done"
+  },
+  {
+    "id": "gen-claude-code",
+    "milestone": "M0 migration",
+    "description": "Pure Claude Code generator: dist/claude-code/neon-netrunner-<key>.json in the {name, base, overrides} format; install via npm run install:claude.",
+    "acceptance": ["reproduces legacy apart from the lifts", "only documented override tokens used"],
+    "status": "done"
+  },
+  {
+    "id": "gen-wezterm",
+    "milestone": "M1 targets",
+    "description": "WezTerm: keep the Lua table + full config, add netrunner.toml / netrunner-<key>.toml color schemes and a snippet.lua.",
+    "acceptance": ["Lua table reproduces legacy", "TOML has 8 ansi + 8 brights", "wezterm.lua config unchanged"],
+    "status": "done"
+  },
+  {
+    "id": "gen-iterm2",
+    "milestone": "M1 targets",
+    "description": "New iTerm2 target: dist/iterm2/Netrunner.itermcolors (default) + Netrunner-<Variant>.itermcolors as plist XML with float sRGB components.",
+    "acceptance": ["parses as plist", "all required keys present", "ANSI 16 match palette"],
+    "status": "done"
+  },
+  {
+    "id": "verification-suite",
+    "milestone": "M0 migration",
+    "description": "Vitest suites: contrast, validity, ANSI sync, drift, generator guardrails, legacy reproduction. Stop hook enforces them.",
+    "acceptance": ["npm test green", "failures name the pair and ratio", "drift test catches stale dist/"],
+    "status": "done"
+  },
+  {
+    "id": "preview-base",
+    "milestone": "M4 previews",
+    "description": "npm run preview writes preview/index.html with a code sample, ANSI grid and UI swatches per variant, styled after the reference screenshot.",
+    "acceptance": ["preview/index.html generated from the palette only"],
+    "status": "done"
+  },
+  {
+    "id": "harness",
+    "milestone": "M0 migration",
+    "description": "CLAUDE.md, features.json, progress.md, PROMPT.md, .claude/settings.json + Stop hook, reviewer subagent, scripts/loop.ps1.",
+    "acceptance": ["loop.ps1 -Max 1 completes one feature cleanly"],
+    "status": "done"
+  },
+  {
+    "id": "claude-code-tokens",
+    "milestone": "M1 targets",
+    "description": "Cover the Claude Code theme tokens the legacy theme never set: effortUltra, the 8 *_FOR_SUBAGENTS_ONLY colors, and the 7 rainbow_<color> + rainbow_<color>_shimmer ultrathink colors. Map them to existing palette colors (ANSI set + accents); reuse the existing glow() shimmer derivation.",
+    "acceptance": [
+      "every variant's dist/claude-code JSON sets effortUltra, all 8 subagent colors and all 14 rainbow tokens",
+      "subagent colors map to the variant's ANSI colors (red/blue/green/yellow/cyan from ansi.normal; purple=magenta; orange=syntax.number; pink=syntax.type or another existing pink); any new palette color is logged in progress.md",
+      "a test asserts these tokens exist and are #rrggbb",
+      "the 40 previously existing overrides are unchanged (legacy reproduction test updated to compare only those keys)"
+    ],
+    "status": "done"
+  },
+  {
+    "id": "wezterm-variant-order",
+    "milestone": "M1 targets",
+    "description": "Stop hard-coding { \"red\", \"yellow\", \"blue\" } in src/templates/wezterm.lua: generate the cycle order and default variant from the palette, so new variants (Dim) automatically join the Ctrl+Alt+T cycle.",
+    "acceptance": [
+      "dist/wezterm/neon_netrunner.lua exposes the variant order and the default variant",
+      "the template reads the order from the table and has no variant keys hard-coded",
+      "a test asserts the Lua order equals the palette's variant order",
+      "legacy reproduction test adjusted, and the change is noted in progress.md as intentional"
+    ],
+    "status": "done"
+  },
+  {
+    "id": "tokens-ts-js",
+    "milestone": "M2 token coverage",
+    "description": "VS Code TypeScript/JavaScript/TSX token coverage: decorators, type parameters, template-literal punctuation, JSX tags/attributes/components, imports/exports aliases, optional chaining, async/await, enum members, plus matching semanticTokenColors. Introduces tests/tokens.test.ts with a per-language list of scopes that must resolve to a palette color.",
+    "acceptance": [
+      "tests/tokens.test.ts exists, with a helper that resolves a TextMate scope against tokenColors (longest-prefix match)",
+      "the listed TS/JS scopes resolve to the intended syntax roles in every variant",
+      "no new colors, or each new one logged",
+      "preview sample unaffected or improved"
+    ],
+    "status": "done"
+  },
+  {
+    "id": "tokens-python",
+    "milestone": "M2 token coverage",
+    "description": "VS Code Python token coverage: decorators, self/cls, f-string interpolation, docstrings (comment-like), magic methods, type hints, builtins.",
+    "acceptance": ["Python scopes added to tests/tokens.test.ts and resolving", "docstrings readable at >=3:1"],
+    "status": "done"
+  },
+  {
+    "id": "tokens-rust",
+    "milestone": "M2 token coverage",
+    "description": "VS Code Rust token coverage: lifetimes, macros, attributes, traits, the self type, the `mut` modifier (semantic), unsafe.",
+    "acceptance": ["Rust scopes plus semantic modifiers in tests/tokens.test.ts and resolving"],
+    "status": "done"
+  },
+  {
+    "id": "tokens-go",
+    "milestone": "M2 token coverage",
+    "description": "VS Code Go token coverage: package names, builtin types and functions, struct tags, format verbs in strings.",
+    "acceptance": ["Go scopes in tests/tokens.test.ts and resolving"],
+    "status": "done"
+  },
+  {
+    "id": "tokens-json-yaml",
+    "milestone": "M2 token coverage",
+    "description": "VS Code JSON/JSONC/YAML coverage: nested key depth colors for JSON, YAML keys, anchors/aliases, block scalars, document markers.",
+    "acceptance": ["JSON and YAML scopes in tests/tokens.test.ts and resolving", "keys distinguishable from string values"],
+    "status": "done"
+  },
+  {
+    "id": "tokens-markdown",
+    "milestone": "M2 token coverage",
+    "description": "VS Code Markdown coverage: heading levels, lists and quote markers, link text vs URL, code fences + language id, emphasis, tables. Add markdown.* preview colors only if valid workbench keys.",
+    "acceptance": ["Markdown scopes in tests/tokens.test.ts and resolving", "link text and URL use different roles"],
+    "status": "done"
+  },
+  {
+    "id": "tokens-css-html",
+    "milestone": "M2 token coverage",
+    "description": "VS Code CSS/SCSS/HTML coverage: selectors (class/id/pseudo), property names vs values, units, color literals, at-rules, variables; HTML tags, attributes, entities, doctype.",
+    "acceptance": ["CSS and HTML scopes in tests/tokens.test.ts and resolving", "units colored like numbers"],
+    "status": "done"
+  },
+  {
+    "id": "tokens-shell",
+    "milestone": "M2 token coverage",
+    "description": "VS Code shell coverage (bash and PowerShell): variables, $() substitution, heredocs, flags/options, builtins, PowerShell cmdlets and parameters.",
+    "acceptance": ["bash and PowerShell scopes in tests/tokens.test.ts and resolving"],
+    "status": "done"
+  },
+  {
+    "id": "variant-dim",
+    "milestone": "M3 Netrunner Dim",
+    "description": "Add a `Neon Netrunner: Dim` variant (key `dim`, file `Dim`) that `extends` red: same hues with lower-saturation, lower-glare UI and syntax, for long sessions. Every target picks it up automatically (VS Code contributes, Claude Code, TOML, itermcolors, WezTerm cycle).",
+    "acceptance": [
+      "palette variant `dim` uses `extends: \"red\"` with partial overrides only",
+      "all contrast, validity, sync and drift tests pass for `dim`",
+      "every new color logged in progress.md",
+      "the existing three variants' output is byte-identical"
+    ],
+    "status": "done"
+  },
+  {
+    "id": "preview-languages",
+    "milestone": "M4 previews",
+    "description": "Extend the preview with a tab or section per covered language (TS, Python, Rust, Go, JSON, YAML, Markdown, CSS, HTML, shell) using the same role mapping as the VS Code theme, and a mock Claude Code transcript using the Claude Code tokens.",
+    "acceptance": ["preview shows every language sample for every variant", "preview generation stays hex-literal-free"],
+    "status": "done"
+  },
+  {
+    "id": "screenshots",
+    "milestone": "M4 previews",
+    "description": "npm run screenshots: render preview/index.html per variant to docs/screenshots/<key>.png with headless Edge/Chrome (detect the path; skip with a clear message if none is installed).",
+    "acceptance": ["docs/screenshots/<key>.png committed for every variant", "script fails clearly when no browser is found"],
+    "status": "done"
+  },
+  {
+    "id": "readme-install",
+    "milestone": "M5 README",
+    "description": "Rewrite README.md: what it is, screenshots, and install steps per app (VS Code .vsix, Claude Code /theme + install:claude, WezTerm full config vs color_scheme_dirs snippet, iTerm2 import), plus how to edit the palette and run the loop. Remove the stale OneDrive path and the `node build.js` instructions.",
+    "acceptance": ["one install section per app with exact commands", "no reference to build.js or OneDrive paths", "dist/vscode/README.md shows the same install steps for VS Code"],
+    "status": "done"
+  },
+  {
+    "id": "vsix-package",
+    "milestone": "M6 vsix",
+    "description": "Make `npm run package:vscode` produce neon-netrunner-theme-0.2.0.vsix from dist/vscode, and add a test that inspects the vsix contents (only package.json, themes, README, LICENSE; no sources).",
+    "acceptance": ["npm run package:vscode succeeds non-interactively", "test asserts the vsix file list", "the .vsix stays gitignored"],
+    "status": "done"
+  },
+  {
+    "id": "retire-legacy",
+    "milestone": "M6 vsix",
+    "description": "Once everything else is done, delete legacy/ and tests/legacy.test.ts, replacing them with a small snapshot test of a few key colors per target so regressions are still caught.",
+    "acceptance": ["legacy/ removed", "a snapshot test covers the key colors", "npm test green"],
+    "status": "done"
+  }
+]

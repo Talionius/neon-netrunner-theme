@@ -1,0 +1,42 @@
+# Neon Netrunner: Ice Blue. Generated from palette/netrunner.json; do not edit.
+[metadata]
+name = "Neon Netrunner: Ice Blue"
+author = "Neon Netrunner"
+
+[colors]
+foreground = "#ff2a6d"
+background = "#020507"
+cursor_bg = "#19d3ff"
+cursor_fg = "#020507"
+cursor_border = "#19d3ff"
+selection_fg = "#ffffff"
+selection_bg = "#0e3550"
+compose_cursor = "#fcee0a"
+scrollbar_thumb = "#0b1724"
+split = "#0e3550"
+ansi = ["#0b1724", "#ff2a6d", "#05ffa1", "#fcee0a", "#19d3ff", "#d16bff", "#5ef2f0", "#e0f8ff"]
+brights = ["#35647b", "#ff2a6d", "#05ffa1", "#fcee0a", "#19d3ff", "#d16bff", "#5ef2f0", "#ffffff"]
+
+[colors.tab_bar]
+background = "#020507"
+
+[colors.tab_bar.active_tab]
+bg_color = "#0a6f96"
+fg_color = "#e0f8ff"
+intensity = "Bold"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#060d14"
+fg_color = "#35647b"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "#0b1724"
+fg_color = "#19d3ff"
+
+[colors.tab_bar.new_tab]
+bg_color = "#060d14"
+fg_color = "#19d3ff"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "#0b1724"
+fg_color = "#ffffff"

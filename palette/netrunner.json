@@ -1,0 +1,193 @@
+{
+  "name": "Neon Netrunner",
+  "defaultVariant": "red",
+  "shared": {
+    "error": "#ff3355",
+    "invalidBg": "#e0002d",
+    "white": "#ffffff",
+    "shadow": "#00000099"
+  },
+  "variants": {
+    "red": {
+      "name": "Neon Netrunner: Red",
+      "file": "Red",
+      "ui": {
+        "bg": "#0b0406",
+        "bgAlt": "#10060a",
+        "bgDeep": "#060203",
+        "bgHi": "#1a0910",
+        "line": "#4a0c1d",
+        "primary": "#ff1f4f",
+        "bar": "#a3002c",
+        "barText": "#ffd6df",
+        "text": "#f0506e",
+        "dim": "#a1374d",
+        "accent2": "#4ee8f0",
+        "pink": "#ff7aa8"
+      },
+      "syntax": {
+        "keyword": "#ff1f4f",
+        "storage": "#ff1f4f",
+        "func": "#4ee8f0",
+        "string": "#5ef2c8",
+        "number": "#ffb347",
+        "constant": "#ffb347",
+        "type": "#ff7aa8",
+        "variable": "#f0506e",
+        "property": "#ff8fa6",
+        "param": "#ffc2cf",
+        "tag": "#ff1f4f",
+        "attr": "#4ee8f0",
+        "operator": "#ff6e8c",
+        "punctuation": "#a8324f",
+        "comment": "#a2374e",
+        "regex": "#f3e600"
+      },
+      "ansi": {
+        "normal": {
+          "black": "#1a0910", "red": "#ff1f4f", "green": "#5ef2c8", "yellow": "#f3e600",
+          "blue": "#3fa9ff", "magenta": "#ff4fd8", "cyan": "#4ee8f0", "white": "#ffd6df"
+        },
+        "bright": {
+          "black": "#a1374d", "red": "#ff1f4f", "green": "#5ef2c8", "yellow": "#f3e600",
+          "blue": "#3fa9ff", "magenta": "#ff4fd8", "cyan": "#4ee8f0", "white": "#ffffff"
+        }
+      }
+    },
+    "yellow": {
+      "name": "Neon Netrunner: Yellow",
+      "file": "Yellow",
+      "ui": {
+        "bg": "#0a0a06",
+        "bgAlt": "#0f0f08",
+        "bgDeep": "#050503",
+        "bgHi": "#1a1a0c",
+        "line": "#3d3a0a",
+        "primary": "#fcee0a",
+        "bar": "#fcee0a",
+        "barText": "#0a0a06",
+        "text": "#e9e3a6",
+        "dim": "#6b6630",
+        "accent2": "#00f0ff",
+        "pink": "#ff5f6d"
+      },
+      "syntax": {
+        "keyword": "#fcee0a",
+        "storage": "#fcee0a",
+        "func": "#00f0ff",
+        "string": "#ff5f6d",
+        "number": "#ff9f1c",
+        "constant": "#ff9f1c",
+        "type": "#5ef2c8",
+        "variable": "#e9e3a6",
+        "property": "#f6f0c2",
+        "param": "#fff7b0",
+        "tag": "#ff003c",
+        "attr": "#fcee0a",
+        "operator": "#ff003c",
+        "punctuation": "#8f8a4a",
+        "comment": "#66622f",
+        "regex": "#ff4fd8"
+      },
+      "ansi": {
+        "normal": {
+          "black": "#1a1a0c", "red": "#ff003c", "green": "#5ef2c8", "yellow": "#fcee0a",
+          "blue": "#3fa9ff", "magenta": "#ff4fd8", "cyan": "#00f0ff", "white": "#f6f0c2"
+        },
+        "bright": {
+          "black": "#6b6630", "red": "#ff003c", "green": "#5ef2c8", "yellow": "#fcee0a",
+          "blue": "#3fa9ff", "magenta": "#ff4fd8", "cyan": "#00f0ff", "white": "#ffffff"
+        }
+      }
+    },
+    "blue": {
+      "name": "Neon Netrunner: Ice Blue",
+      "file": "IceBlue",
+      "ui": {
+        "bg": "#03080d",
+        "bgAlt": "#060d14",
+        "bgDeep": "#020507",
+        "bgHi": "#0b1724",
+        "line": "#0e3550",
+        "primary": "#19d3ff",
+        "bar": "#0a6f96",
+        "barText": "#e0f8ff",
+        "text": "#8fdcf5",
+        "dim": "#35647b",
+        "accent2": "#ff2a6d",
+        "pink": "#ff8fc8"
+      },
+      "syntax": {
+        "keyword": "#19d3ff",
+        "storage": "#19d3ff",
+        "func": "#ff2a6d",
+        "string": "#d1f7ff",
+        "number": "#fcee0a",
+        "constant": "#fcee0a",
+        "type": "#05ffa1",
+        "variable": "#8fdcf5",
+        "property": "#b7ecff",
+        "param": "#d1f7ff",
+        "tag": "#ff2a6d",
+        "attr": "#19d3ff",
+        "operator": "#ff2a6d",
+        "punctuation": "#3f7a94",
+        "comment": "#35647b",
+        "regex": "#05ffa1"
+      },
+      "ansi": {
+        "normal": {
+          "black": "#0b1724", "red": "#ff2a6d", "green": "#05ffa1", "yellow": "#fcee0a",
+          "blue": "#19d3ff", "magenta": "#d16bff", "cyan": "#5ef2f0", "white": "#e0f8ff"
+        },
+        "bright": {
+          "black": "#35647b", "red": "#ff2a6d", "green": "#05ffa1", "yellow": "#fcee0a",
+          "blue": "#19d3ff", "magenta": "#d16bff", "cyan": "#5ef2f0", "white": "#ffffff"
+        }
+      }
+    },
+    "dim": {
+      "extends": "red",
+      "name": "Neon Netrunner: Dim",
+      "file": "Dim",
+      "ui": {
+        "line": "#391620",
+        "primary": "#dc4d66",
+        "bar": "#781e36",
+        "barText": "#e9a5b4",
+        "text": "#cf6478",
+        "dim": "#8f4f5c",
+        "accent2": "#5bc4c9",
+        "pink": "#de7c9e"
+      },
+      "syntax": {
+        "keyword": "#dc4d66",
+        "storage": "#dc4d66",
+        "func": "#5bc4c9",
+        "string": "#67ceb1",
+        "number": "#d5a157",
+        "constant": "#d5a157",
+        "type": "#d98ac4",
+        "variable": "#cf6478",
+        "property": "#e28c9e",
+        "param": "#e9a5b4",
+        "tag": "#dc4d66",
+        "attr": "#5bc4c9",
+        "operator": "#dc7489",
+        "punctuation": "#904c5c",
+        "comment": "#8f4f5c",
+        "regex": "#c6c53e"
+      },
+      "ansi": {
+        "normal": {
+          "red": "#dc4d66", "green": "#67ceb1", "yellow": "#c6c53e",
+          "blue": "#5199d4", "magenta": "#d65dbc", "cyan": "#5bc4c9", "white": "#e9a5b4"
+        },
+        "bright": {
+          "black": "#8f4f5c", "red": "#dc4d66", "green": "#67ceb1", "yellow": "#c6c53e",
+          "blue": "#5199d4", "magenta": "#d65dbc", "cyan": "#5bc4c9"
+        }
+      }
+    }
+  }
+}

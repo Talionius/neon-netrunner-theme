@@ -1,0 +1,19 @@
+node_modules/
+logs/
+/*.vsix
+/CLAUDE.md
+/PROMPT.md
+/AUDIT.md
+/progress.md
+/.claude/
+preview/
+netwatch-netruner_screenshot.png
+
+# OS, editor and local files
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+coverage/
+.vscode-test/

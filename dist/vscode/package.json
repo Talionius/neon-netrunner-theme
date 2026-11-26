@@ -1,0 +1,54 @@
+{
+  "name": "neon-netrunner-theme",
+  "displayName": "Neon Netrunner",
+  "publisher": "local",
+  "version": "0.2.0",
+  "description": "Neon-noir dark color themes (Red, Yellow, Ice Blue, Dim) with crimson slabs and cyan readouts.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Talionius/neon-netrunner-theme.git"
+  },
+  "homepage": "https://github.com/Talionius/neon-netrunner-theme#readme",
+  "bugs": {
+    "url": "https://github.com/Talionius/neon-netrunner-theme/issues"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "cyberpunk",
+    "netrunner",
+    "neon",
+    "red",
+    "dark",
+    "theme"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Neon Netrunner: Red",
+        "uiTheme": "vs-dark",
+        "path": "./themes/neon-netrunner-red-color-theme.json"
+      },
+      {
+        "label": "Neon Netrunner: Yellow",
+        "uiTheme": "vs-dark",
+        "path": "./themes/neon-netrunner-yellow-color-theme.json"
+      },
+      {
+        "label": "Neon Netrunner: Ice Blue",
+        "uiTheme": "vs-dark",
+        "path": "./themes/neon-netrunner-blue-color-theme.json"
+      },
+      {
+        "label": "Neon Netrunner: Dim",
+        "uiTheme": "vs-dark",
+        "path": "./themes/neon-netrunner-dim-color-theme.json"
+      }
+    ]
+  }
+}
