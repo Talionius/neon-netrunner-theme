@@ -2,7 +2,7 @@
   "name": "neon-netrunner-suite",
   "private": true,
   "version": "0.2.0",
-  "description": "One palette -> Neon Netrunner themes for VS Code, Claude Code, WezTerm, Windows Terminal, PowerShell, iTerm2, Terminal.app and Ghostty.",
+  "description": "One palette -> Neon Netrunner themes for VS Code, Claude Code, WezTerm and iTerm2.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -19,15 +19,12 @@
     "screenshots": "tsx scripts/screenshots.ts",
     "package:vscode": "tsx scripts/package-vscode.ts",
     "install:claude": "tsx scripts/install-claude.ts",
-    "install:windows-terminal": "tsx scripts/install-windows-terminal.ts",
-    "install:ghostty": "tsx scripts/install-ghostty.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@types/node": "^26.6.10",
     "@types/plist": "^3.0.5",
     "@vscode/vsce": "^4.1.1",
-    "bplist-parser": "^0.7.0",
     "plist": "^5.1.2",
     "smol-toml": "^1.9.1",
     "tsx": "^4.23.15",

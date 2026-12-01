@@ -6,8 +6,6 @@ import { themeFileName } from "../src/generators/vscode.js";
 import { claudeSlug } from "../src/generators/claude-code.js";
 import { tomlName } from "../src/generators/wezterm.js";
 import { itermName } from "../src/generators/iterm2.js";
-import { ghosttyName } from "../src/generators/ghostty.js";
-import { terminalAppName } from "../src/generators/terminal-app.js";
 import { loadPaletteFile } from "../src/lib/palette.js";
 
 export const variants: Variant[] = loadVariants();
@@ -26,6 +24,4 @@ export const paths = (v: Variant) => ({
   claude: ["claude-code", `${claudeSlug(v)}.json`],
   toml: ["wezterm", tomlName(v, defaultKey)],
   iterm: ["iterm2", itermName(v, defaultKey)],
-  ghostty: ["ghostty", "themes", ghosttyName(v)],
-  terminalApp: ["terminal-app", terminalAppName(v)],
 });
