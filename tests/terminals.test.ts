@@ -8,7 +8,7 @@ import { ansi16, ROOT } from "../src/lib/palette.js";
 import { WT_FRAGMENT } from "../src/generators/windows-terminal.js";
 import { PS_FILE, psReadLineColors } from "../src/generators/powershell.js";
 import { ghosttyName } from "../src/generators/ghostty.js";
-import { terminalAppColors, terminalAppName } from "../src/generators/terminal-app.js";
+import { NSID_SRGB, terminalAppColors, terminalAppName } from "../src/generators/terminal-app.js";
 import { terminalColors } from "../src/lib/terminal.js";
 import { readDist, variants } from "./helpers.js";
 
@@ -101,9 +101,15 @@ describe("terminal.app profiles", () => {
     const root = archive.$objects[archive.$top.root.UID];
     expect(archive.$objects[root.$class.UID].$classname).toBe("NSColor");
     expect(root.NSColorSpace).toBe(1);
-    const parts = Buffer.from(root.NSRGB).toString("ascii").replace(/\0$/, "").split(" ").map(Number);
-    expect(parts).toHaveLength(3);
-    return "#" + parts.map((c) => Math.round(c * 255).toString(16).padStart(2, "0")).join("");
+    // AppKit uses NSComponents in NSCustomColorSpace and ignores NSRGB; the space must be sRGB,
+    // or Terminal.app reads the palette's sRGB numbers as Generic RGB and shifts every color.
+    const space = archive.$objects[root.NSCustomColorSpace.UID];
+    expect(archive.$objects[space.$class.UID].$classname).toBe("NSColorSpace");
+    expect(space.NSID).toBe(NSID_SRGB);
+    const parts = Buffer.from(root.NSComponents).toString("ascii").replace(/\0$/, "").split(" ").map(Number);
+    expect(parts).toHaveLength(4);
+    expect(parts[3]).toBe(1);
+    return "#" + parts.slice(0, 3).map((c) => Math.round(c * 255).toString(16).padStart(2, "0")).join("");
   };
   it.each(each)("%s parses, has profile metadata and every color decodes back to the palette", (_k, v) => {
     const doc = plist.parse(readDist("terminal-app", terminalAppName(v))) as Record<string, unknown>;
@@ -121,9 +127,36 @@ describe("terminal.app profiles", () => {
     const got = [...names.map((n) => doc[`ANSI${n}Color`]), ...names.map((n) => doc[`ANSIBright${n}Color`])].map((d) => decodeColor(Buffer.from(d)));
     expect(got).toEqual(lower(ansi16(v)));
   });
+  // The real decoder: AppKit's NSKeyedUnarchiver via JXA, converted to sRGB. macOS only.
+  it.skipIf(process.platform !== "darwin")("AppKit decodes every color to the palette (macOS)", () => {
+    const jxa = `ObjC.import('AppKit');
+      function run(argv) {
+        const out = {};
+        for (const f of argv) {
+          const d = $.NSDictionary.dictionaryWithContentsOfFile(f), row = {};
+          for (const k of ObjC.unwrap(d.allKeys)) {
+            const v = d.objectForKey(k);
+            if (!v.isKindOfClass($.NSData)) continue;
+            const c = $.NSKeyedUnarchiver.unarchiveObjectWithData(v).colorUsingColorSpace($.NSColorSpace.sRGBColorSpace);
+            row[ObjC.unwrap(k)] = '#' + [c.redComponent, c.greenComponent, c.blueComponent]
+              .map((x) => Math.round(x * 255).toString(16).padStart(2, '0')).join('');
+          }
+          out[f] = row;
+        }
+        return JSON.stringify(out);
+      }`;
+    const files = variants.map((v) => `${ROOT}/dist/terminal-app/${terminalAppName(v)}`);
+    const r = spawnSync("osascript", ["-l", "JavaScript", "-e", jxa, ...files], { encoding: "utf8" });
+    expect(r.status, r.stderr).toBe(0);
+    const got = JSON.parse(r.stdout) as Record<string, Record<string, string>>;
+    variants.forEach((v, i) => {
+      const want = Object.fromEntries(Object.entries(terminalAppColors(v)).map(([k, h]) => [k, h.toLowerCase()]));
+      expect(got[files[i]], v.key).toEqual(want);
+    });
+  });
 });
 
-const pwsh = spawnSync("pwsh", ["-NoProfile", "-Command", "$PSVersionTable.PSVersion.Major"], { encoding: "utf8" });
+const pwsh =spawnSync("pwsh", ["-NoProfile", "-Command", "$PSVersionTable.PSVersion.Major"], { encoding: "utf8" });
 const hasPwsh = pwsh.status === 0;
 
 describe("powershell PSReadLine script", () => {

@@ -1,7 +1,10 @@
 // macOS Terminal.app: one .terminal profile per variant. Double-click (or `open`) to import.
 // A .terminal file is an XML plist whose colors are NSKeyedArchiver-archived NSColor objects,
-// stored as binary plists inside <data>. Colors are written in the calibrated RGB space
-// (NSColorSpace 1), the form Terminal.app itself exports, using the palette's sRGB values.
+// stored as binary plists inside <data>. Each color is tagged as sRGB the way AppKit archives an
+// sRGB NSColor: NSComponents in an NSCustomColorSpace with NSID 7 (sRGB). AppKit decodes that
+// exactly and ignores NSRGB, which stays only as a legacy fallback. Writing sRGB values as plain
+// calibrated RGB (NSColorSpace 1 alone) is wrong: AppKit reads them as Generic RGB (gamma 1.8)
+// and every color comes out lighter and more saturated (up to ~40/255 per channel).
 import { toFloats } from "../lib/color.js";
 import { encodeBplist, Uid } from "../lib/bplist.js";
 import { ANSI_NAMES, type Files, type Variant } from "../lib/palette.js";
@@ -25,15 +28,27 @@ export function terminalAppColors(v: Variant): Record<string, string> {
   return out;
 }
 
-/** NSKeyedArchiver archive of an NSColor in the calibrated RGB color space. */
+/** NSColorSpace NSID for sRGB (what AppKit writes when archiving colorWithSRGBRed:...). */
+export const NSID_SRGB = 7;
+
+/** NSKeyedArchiver archive of an NSColor in the sRGB color space. */
 export function archiveColor(hex: string): Buffer {
   const rgb = toFloats(hex).map((c) => c.toFixed(6)).join(" ");
+  const ascii = (s: string) => Buffer.from(s + "\0", "ascii");
   return encodeBplist({
     $archiver: "NSKeyedArchiver",
     $objects: [
       "$null",
-      { NSColorSpace: 1, NSRGB: Buffer.from(rgb + "\0", "ascii"), $class: new Uid(2) },
+      {
+        NSColorSpace: 1,
+        NSRGB: ascii(rgb),
+        NSComponents: ascii(rgb + " 1"),
+        NSCustomColorSpace: new Uid(2),
+        $class: new Uid(3),
+      },
+      { NSID: NSID_SRGB, $class: new Uid(4) },
       { $classname: "NSColor", $classes: ["NSColor", "NSObject"] },
+      { $classname: "NSColorSpace", $classes: ["NSColorSpace", "NSObject"] },
     ],
     $top: { root: new Uid(1) },
     $version: 100000,
