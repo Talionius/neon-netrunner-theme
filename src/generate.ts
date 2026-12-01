@@ -5,6 +5,10 @@ import { generateVscode } from "./generators/vscode.js";
 import { generateClaudeCode } from "./generators/claude-code.js";
 import { generateWezterm } from "./generators/wezterm.js";
 import { generateIterm2 } from "./generators/iterm2.js";
+import { generateWindowsTerminal } from "./generators/windows-terminal.js";
+import { generatePowerShell } from "./generators/powershell.js";
+import { generateGhostty } from "./generators/ghostty.js";
+import { generateTerminalApp } from "./generators/terminal-app.js";
 
 export interface Assets {
   /** src/templates/wezterm.lua */
@@ -13,7 +17,7 @@ export interface Assets {
   license: string;
 }
 
-export const TARGETS = ["vscode", "claude-code", "wezterm", "iterm2"] as const;
+export const TARGETS = ["vscode", "claude-code", "wezterm", "iterm2", "windows-terminal", "powershell", "ghostty", "terminal-app"] as const;
 
 export function generate(palette: PaletteFile, assets: Assets): Files {
   const variants = resolve(palette);
@@ -24,6 +28,10 @@ export function generate(palette: PaletteFile, assets: Assets): Files {
     "claude-code": generateClaudeCode(variants),
     wezterm: generateWezterm(variants, def, assets.weztermConfig),
     iterm2: generateIterm2(variants, def),
+    "windows-terminal": generateWindowsTerminal(variants),
+    powershell: generatePowerShell(variants, def),
+    ghostty: generateGhostty(variants),
+    "terminal-app": generateTerminalApp(variants),
   };
   const out: Files = {};
   for (const [target, files] of Object.entries(byTarget)) {

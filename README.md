@@ -1,6 +1,6 @@
 # Neon Netrunner
 
-Crimson-terminal, neon-noir dark themes for **VS Code, Claude Code, WezTerm and iTerm2**, all generated from one palette (`palette/netrunner.json`). Crimson slabs and borders, near-black panels, hot-red text and cyan readouts.
+Crimson-terminal, neon-noir dark themes for **VS Code, Claude Code, WezTerm, Windows Terminal, PowerShell, iTerm2, macOS Terminal and Ghostty**, all generated from one palette (`palette/netrunner.json`). Crimson slabs and borders, near-black panels, hot-red text and cyan readouts.
 
 | Variant | Key | Look |
 |---|---|---|
@@ -18,7 +18,7 @@ Crimson-terminal, neon-noir dark themes for **VS Code, Claude Code, WezTerm and 
 ## Requirements
 
 - **Node.js 22.12+, 24 or 26+** (the test runner does not support 23 or 25; developed on Node 24).
-- **VS Code 1.80+**. **Claude Code** with custom themes (`/theme`); the `effortUltra` color needs v2.1.239+, and older versions ignore it. **WezTerm**: tested with 20240203-110809. **iTerm2**: macOS only.
+- **VS Code 1.80+**. **Claude Code** with custom themes (`/theme`); the `effortUltra` color needs v2.1.239+, and older versions ignore it. **WezTerm**: tested with 20240203-110809. **iTerm2** and **Terminal.app**: macOS only. **Windows Terminal** 1.11+ (JSON fragments). **PowerShell**: PSReadLine 2.x (ships with PowerShell 7). **Ghostty** 1.0+.
 
 ## Setup
 
@@ -72,6 +72,24 @@ config.color_scheme = "Neon Netrunner: Red"
 -- or "Neon Netrunner: Yellow", "Neon Netrunner: Ice Blue", "Neon Netrunner: Dim"
 ```
 
+### Windows Terminal
+
+```sh
+npm run install:windows-terminal
+```
+
+This copies `dist/windows-terminal/neon-netrunner.json` into `%LOCALAPPDATA%MicrosoftWindows TerminalFragmentsNeonNetrunner`. Restart Windows Terminal, then open **Settings → Profiles → (your profile) → Appearance → Color scheme** and pick a **Neon Netrunner** scheme. To install by hand instead, paste the objects from the file's `schemes` array into the `schemes` list of your `settings.json`.
+
+### PowerShell
+
+The Windows Terminal scheme colors the window; this script colors what you type (PSReadLine syntax highlighting: commands, strings, parameters, variables, selection). Add this line to your `$PROFILE` with the path to this repo:
+
+```powershell
+. "C:/path/to/neon-netrunner-theme/dist/powershell/NeonNetrunner.ps1"
+```
+
+Red is the default; set `$env:NETRUNNER_VARIANT` to `red`, `yellow`, `blue` or `dim` before that line to pick another. It works in any terminal with 24-bit color (Windows Terminal, WezTerm, VS Code's terminal), and does nothing if PSReadLine isn't loaded.
+
 ### iTerm2
 
 ```sh
@@ -82,6 +100,27 @@ open dist/iterm2/Netrunner-Dim.itermcolors
 ```
 
 Opening a `.itermcolors` file imports it as a color preset (or use **Settings → Profiles → Colors → Color Presets… → Import…**). Then select the preset from the same **Color Presets…** menu. `Netrunner.itermcolors` is Red.
+
+### Terminal.app
+
+```sh
+open dist/terminal-app/*.terminal
+```
+
+Each `.terminal` file imports as a profile (**Neon Netrunner Red**, **Yellow**, **Ice Blue**, **Dim**) in **Terminal → Settings → Profiles**; select one and click **Default** to use it for new windows. The profiles set colors only, so your font and window size stay as they are.
+
+### Ghostty
+
+```sh
+npm run install:ghostty
+```
+
+This copies the themes in `dist/ghostty/themes` to `~/.config/ghostty/themes` (or `$XDG_CONFIG_HOME/ghostty/themes`). Then add one line to your Ghostty config and reload it (**Cmd+Shift+,** on macOS, **Ctrl+Shift+,** on Linux):
+
+```ini
+theme = Neon Netrunner Red
+# or: Neon Netrunner Yellow, Neon Netrunner Ice Blue, Neon Netrunner Dim
+```
 
 ## Editing the palette
 
@@ -135,7 +174,8 @@ The theme API only controls colors. For the full look, add to your VS Code `sett
 - Claude Code's `subtle` color (faint borders and dividers) is intentionally low contrast (1.3–1.8:1).
 - Claude Code's word-level diff highlights keep text at 3:1 or more rather than 4.5:1 (about 4:1 in Red and Dim); a stronger contrast would make the highlight itself nearly invisible.
 - Ice Blue's orange is the same color as its yellow, so orange subagent labels and the orange step of the ultrathink rainbow look yellow there.
-- Colors were checked statically and with the WezTerm binary; they have not been screen-tested inside every app.
+- Terminal.app profiles store colors as archived `NSColor` objects in the calibrated RGB color space (the form Terminal.app exports), filled with the palette's sRGB values, so colors may look very slightly different from iTerm2 or Ghostty on the same screen.
+- Colors were checked statically, with the WezTerm binary and with PowerShell 7 / PSReadLine 2.4. The Windows Terminal, Terminal.app and Ghostty files are checked against each app's documented format, but have not been screen-tested inside those apps.
 
 ## Disclaimer
 
