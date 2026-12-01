@@ -7,6 +7,10 @@ import { ROOT } from "../src/lib/palette.js";
 import { VSCODE_INSTALL, VSIX_FILE, EXTENSION } from "../src/generators/vscode.js";
 import { tomlName } from "../src/generators/wezterm.js";
 import { itermName } from "../src/generators/iterm2.js";
+import { WT_FRAGMENT } from "../src/generators/windows-terminal.js";
+import { PS_FILE } from "../src/generators/powershell.js";
+import { ghosttyName } from "../src/generators/ghostty.js";
+import { terminalAppName } from "../src/generators/terminal-app.js";
 import { defaultKey, readDist, variants } from "./helpers.js";
 
 const readme = readFileSync(path.join(ROOT, "README.md"), "utf8").replace(/\r\n/g, "\n");
@@ -26,10 +30,10 @@ const codeBlocks = (s: string) => [...s.matchAll(/^```\w*\n([\s\S]*?)^```$/gm)].
 const code = (s: string) => codeBlocks(s).join("\n");
 
 describe("README install sections", () => {
-  it("has exactly the four app sections, each with a code block", () => {
+  it("has exactly one section per app, each with a code block", () => {
     const install = readme.split(/^## Install$/m)[1].split(/^## /m)[0];
     const titles = [...install.matchAll(/^### (.+)$/gm)].map((m) => m[1].trim());
-    expect(titles).toEqual(["VS Code", "Claude Code", "WezTerm", "iTerm2"]);
+    expect(titles).toEqual(["VS Code", "Claude Code", "WezTerm", "Windows Terminal", "PowerShell", "iTerm2", "Terminal.app", "Ghostty"]);
     for (const t of titles) expect(codeBlocks(installSection(t)).length, t).toBeGreaterThan(0);
   });
 
@@ -107,5 +111,40 @@ describe("dist/vscode/README.md", () => {
     expect(VSCODE_INSTALL).toContain(`code --install-extension ${VSIX_FILE}`);
     expect(vscodeReadme).toContain(VSCODE_INSTALL);
     expect(installSection("VS Code").trim()).toBe(`VS Code\n\n${VSCODE_INSTALL}`);
+  });
+});
+
+describe("README install sections for the terminal targets", () => {
+  const section = (title: string) => {
+    const install = readme.split(/^## Install$/m)[1].split(/^## /m)[0];
+    return install.split(/^### /m).find((p) => p.split("\n")[0].trim() === title)!;
+  };
+  it("Windows Terminal: install script, fragment folder and the scheme picker", () => {
+    const s = section("Windows Terminal");
+    expect(code(s)).toContain("npm run install:windows-terminal");
+    expect(s).toContain(`dist/windows-terminal/${WT_FRAGMENT}`);
+    expect(s).toContain("Fragments");
+    const schemes = JSON.parse(readDist("windows-terminal", WT_FRAGMENT)).schemes.map((x: { name: string }) => x.name);
+    expect(schemes).toEqual(variants.map((v) => v.name));
+  });
+  it("PowerShell: dot-sources the generated script and names every variant key", () => {
+    const s = section("PowerShell");
+    expect(code(s)).toMatch(new RegExp(`^\. ".*/dist/powershell/${PS_FILE}"$`, "m"));
+    for (const v of variants) expect(s, v.key).toContain(`\`${v.key}\``);
+    expect(s).toContain("NETRUNNER_VARIANT");
+  });
+  it("Terminal.app: opens the .terminal files and names every profile", () => {
+    const s = section("Terminal.app");
+    expect(code(s)).toContain("open dist/terminal-app/*.terminal");
+    for (const v of variants) expect(existsSync(path.join(ROOT, "dist", "terminal-app", terminalAppName(v))), terminalAppName(v)).toBe(true);
+  });
+  it("Ghostty: install script and a theme line for every generated theme name", () => {
+    const s = section("Ghostty");
+    expect(code(s)).toContain("npm run install:ghostty");
+    for (const v of variants) {
+      expect(existsSync(path.join(ROOT, "dist", "ghostty", "themes", ghosttyName(v))), ghosttyName(v)).toBe(true);
+      expect(code(s), ghosttyName(v)).toContain(ghosttyName(v));
+    }
+    expect(code(s)).toContain(`theme = ${ghosttyName(variants[0])}`);
   });
 });
