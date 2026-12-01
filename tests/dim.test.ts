@@ -90,7 +90,10 @@ describe("adding dim leaves the existing variants byte-identical", () => {
   const before = generate(without, assets);
   const dimFiles = Object.values(paths(dim)).map((p) => p.join("/"));
   // Files listing all variants necessarily gain the new entry; everything else must be identical.
-  const SHARED = ["vscode/package.json", "vscode/README.md", "wezterm/neon_netrunner.lua", "wezterm/snippet.lua"];
+  const SHARED = [
+    "vscode/package.json", "vscode/README.md", "wezterm/neon_netrunner.lua", "wezterm/snippet.lua",
+    "windows-terminal/neon-netrunner.json", "powershell/NeonNetrunner.ps1",
+  ];
 
   it("the only new files are dim's own", () => {
     expect(Object.keys(withDim).filter((f) => !(f in before)).sort()).toEqual([...dimFiles].sort());
@@ -113,6 +116,17 @@ describe("adding dim leaves the existing variants byte-identical", () => {
     const end = lua.indexOf("\n  },\n", start) + "\n  },".length;
     expect(start).toBeGreaterThan(0);
     expect((lua.slice(0, start) + lua.slice(end)).replace(', "dim" }', " }")).toBe(before["wezterm/neon_netrunner.lua"]);
+
+    const wtA = JSON.parse(before["windows-terminal/neon-netrunner.json"]);
+    const wtB = JSON.parse(withDim["windows-terminal/neon-netrunner.json"]);
+    expect(wtB.schemes.slice(0, -1)).toEqual(wtA.schemes);
+    expect(wtB.schemes.at(-1).name).toBe("Neon Netrunner: Dim");
+
+    const ps = withDim["powershell/NeonNetrunner.ps1"];
+    const psStart = ps.indexOf("\n  dim = @{\n");
+    const psEnd = ps.indexOf("\n  }", psStart) + "\n  }".length;
+    expect(psStart).toBeGreaterThan(0);
+    expect((ps.slice(0, psStart) + ps.slice(psEnd)).replace(" | 'dim'", "")).toBe(before["powershell/NeonNetrunner.ps1"]);
   });
   it("resolve() of the other variants is unaffected", () => {
     expect(resolve(without)).toEqual(variants.filter((v) => v.key !== "dim"));
